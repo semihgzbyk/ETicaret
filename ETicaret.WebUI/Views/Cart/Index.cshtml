@@ -1,0 +1,161 @@
+@model ETicaret.WebUI.Models.CartViewModel
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<div class="container p-t-70 p-b-100">
+    <h3 class="ltext-103 cl5 p-b-30">Sepetim</h3>
+
+    @if (!Model.Items.Any())
+    {
+        <div class="txt-center p-tb-50">
+            <p class="stext-102 cl6 p-b-20">Sepetiniz boş.</p>
+            <a asp-controller="Products" asp-action="Index"
+               class="flex-c-m stext-101 cl0 size-103 bg1 bor1 hov-btn1 p-lr-15 trans-04 m-lr-auto">
+                Alışverişe Başla
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Ürünler -->
+            <div class="col-lg-8 p-b-30">
+                <div style="border:1px solid #e6e6e6; overflow-x:auto;">
+                    <table class="table m-b-0" style="vertical-align:middle;">
+                        <thead>
+                            <tr class="stext-109 cl6">
+                                <th>Ürün</th>
+                                <th>Fiyat</th>
+                                <th>Adet</th>
+                                <th>Toplam</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr data-product-id="@item.ProductId" class="stext-102 cl3">
+                                    <td style="vertical-align:middle;">
+                                        <div class="flex-w flex-m">
+                                            <img src="@item.ImageUrl" alt="@item.ProductName"
+                                                 style="width:70px; height:auto; margin-right:15px;">
+                                            <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId"
+                                               class="cl2 hov-cl1 trans-04">@item.ProductName</a>
+                                        </div>
+                                    </td>
+                                    <td style="vertical-align:middle;">@item.UnitPrice.ToString("N2") ₺</td>
+                                    <td style="vertical-align:middle;">
+                                        <div class="wrap-num-product flex-w m-tb-0">
+                                            <div class="btn-num-product-down cl8 hov-btn3 trans-04 flex-c-m">
+                                                <i class="fs-16 zmdi zmdi-minus"></i>
+                                            </div>
+                                            <input class="mtext-104 cl3 txt-center num-product" type="number"
+                                                   value="@item.Quantity" min="1" max="@item.Stock">
+                                            <div class="btn-num-product-up cl8 hov-btn3 trans-04 flex-c-m">
+                                                <i class="fs-16 zmdi zmdi-plus"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="vertical-align:middle;" class="js-line-total">@item.LineTotal.ToString("N2") ₺</td>
+                                    <td style="vertical-align:middle;">
+                                        <button type="button" class="js-remove-item cl8 hov-cl1 trans-04"
+                                                style="background:none; border:none; cursor:pointer;" title="Sepetten çıkar">
+                                            <i class="zmdi zmdi-close fs-18"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Özet -->
+            <div class="col-lg-4 p-b-30">
+                <div class="p-lr-40 p-t-30 p-b-40 p-lr-15-sm" style="border:1px solid #e6e6e6;">
+                    <h4 class="mtext-109 cl2 p-b-30">Sepet Özeti</h4>
+
+                    <div class="flex-w flex-t p-t-15 p-b-30">
+                        <div class="size-208">
+                            <span class="mtext-101 cl2">Toplam:</span>
+                        </div>
+                        <div class="size-209 p-t-1">
+                            <span class="mtext-110 cl2" id="cart-total">@Model.TotalAmount.ToString("N2") ₺</span>
+                        </div>
+                    </div>
+
+                    <a asp-controller="Orders" asp-action="Checkout"
+                       class="flex-c-m stext-101 cl0 bg3 bor14 hov-btn3 p-lr-15 trans-04" style="height:46px;">
+                        Ödemeye Geç
+                    </a>
+
+                    <p class="txt-center p-t-20">
+                        <a asp-controller="Products" asp-action="Index" class="stext-107 cl6 hov-cl1 trans-04">
+                            Alışverişe devam et
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function token() {
+            return $('input[name="__RequestVerificationToken"]').first().val();
+        }
+
+        function updateQuantity(row) {
+            var input = row.find('.num-product');
+            var quantity = parseInt(input.val()) || 1;
+            if (quantity < 1) { quantity = 1; input.val(1); }
+
+            $.post('/Cart/UpdateQuantity', {
+                productId: row.data('product-id'),
+                quantity: quantity,
+                __RequestVerificationToken: token()
+            }).done(function (r) {
+                input.val(r.quantity);                       // sunucudaki gerçek adet
+                row.find('.js-line-total').text(r.lineTotal);
+                $('#cart-total').text(r.cartTotal);
+                $('.js-cart-count').attr('data-notify', r.cartCount);
+                if (!r.success) swal('Uyarı', r.message, 'warning');
+            }).fail(function () {
+                swal('Hata', 'Bir sorun oluştu, tekrar deneyin.', 'error');
+            });
+        }
+
+        // + ve - butonları (adedi template'in main.js'i değiştirir, sonra biz göndeririz)
+        $(document).on('click', '.btn-num-product-up, .btn-num-product-down', function () {
+            var row = $(this).closest('tr');
+            setTimeout(function () { updateQuantity(row); }, 0);
+        });
+
+        // Elle yazılan adet
+        $(document).on('change', '.num-product', function () {
+            updateQuantity($(this).closest('tr'));
+        });
+
+        // Sil
+        $(document).on('click', '.js-remove-item', function () {
+            var row = $(this).closest('tr');
+
+            $.post('/Cart/RemoveItem', {
+                productId: row.data('product-id'),
+                __RequestVerificationToken: token()
+            }).done(function (r) {
+                if (!r.success) { swal('Uyarı', r.message, 'warning'); return; }
+
+                $('.js-cart-count').attr('data-notify', r.cartCount);
+                if (r.isEmpty) { location.reload(); return; }   // boş sepet ekranı
+
+                $('#cart-total').text(r.cartTotal);
+                row.fadeOut(200, function () { row.remove(); });
+            }).fail(function () {
+                swal('Hata', 'Bir sorun oluştu, tekrar deneyin.', 'error');
+            });
+        });
+    </script>
+}

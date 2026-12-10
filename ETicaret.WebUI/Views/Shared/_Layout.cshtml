@@ -4,7 +4,6 @@
     var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
     var cartCount = userId is null ? 0 : await CartService.GetItemCountAsync(userId);
 }
-
 <!DOCTYPE html>
 <html lang="tr">
 
@@ -189,12 +188,18 @@
                 <div class="col-sm-6 col-lg-4 p-b-50">
                     <h4 class="stext-301 cl0 p-b-30">Hızlı Linkler</h4>
                     <ul>
-                        <li class="p-b-10"><a asp-controller="Home" asp-action="Index"
-                                                  class="stext-107 cl7 hov-cl1 trans-04">Ana Sayfa</a></li>
-                        <li class="p-b-10"><a asp-controller="Products" asp-action="Index"
-                                                  class="stext-107 cl7 hov-cl1 trans-04">Ürünler</a></li>
-                        <li class="p-b-10"><a asp-controller="Cart" asp-action="Index"
-                                                  class="stext-107 cl7 hov-cl1 trans-04">Sepetim</a></li>
+                        <li class="p-b-10">
+                            <a asp-controller="Home" asp-action="Index"
+                               class="stext-107 cl7 hov-cl1 trans-04">Ana Sayfa</a>
+                        </li>
+                        <li class="p-b-10">
+                            <a asp-controller="Products" asp-action="Index"
+                               class="stext-107 cl7 hov-cl1 trans-04">Ürünler</a>
+                        </li>
+                        <li class="p-b-10">
+                            <a asp-controller="Cart" asp-action="Index"
+                               class="stext-107 cl7 hov-cl1 trans-04">Sepetim</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -215,9 +220,9 @@
 
             <div class="p-t-40">
                 <p class="stext-107 cl6 txt-center">
-                    &copy; @DateTime.Now.Year ETicaret | Template: <a href="https://colorlib.com"
-                                                                      target="_blank">Colorlib</a> &amp; <a href="https://themewagon.com"
-                                                          target="_blank">ThemeWagon</a>
+                    &copy; @DateTime.Now.Year ETicaret | Template:
+                    <a href="https://colorlib.com" target="_blank">Colorlib</a> &amp;
+                    <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
                 </p>
             </div>
         </div>

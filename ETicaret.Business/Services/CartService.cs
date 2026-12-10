@@ -49,4 +49,33 @@ public class CartService : ICartService
         var cart = await _cartRepository.GetByUserIdAsync(userId);
         return cart?.CartItems.Sum(i => i.Quantity) ?? 0;
     }
+
+    public Task<Cart?> GetCartAsync(string userId) => _cartRepository.GetByUserIdAsync(userId);
+
+    public async Task<(bool Success, string Message)> UpdateQuantityAsync(string userId, int productId, int quantity)
+    {
+        var cart = await _cartRepository.GetByUserIdAsync(userId);
+        var item = cart?.CartItems.FirstOrDefault(i => i.ProductId == productId);
+        if (item is null) return (false, "Ürün sepetinizde bulunamadı.");
+
+        if (quantity < 1) return (false, "Adet en az 1 olmalı.");
+
+        var stock = item.Product?.Stock ?? 0;
+        if (quantity > stock) return (false, $"Stokta yalnızca {stock} adet var.");
+
+        item.Quantity = quantity;
+        await _cartRepository.SaveChangesAsync();
+        return (true, "Adet güncellendi.");
+    }
+
+    public async Task<(bool Success, string Message)> RemoveItemAsync(string userId, int productId)
+    {
+        var cart = await _cartRepository.GetByUserIdAsync(userId);
+        var item = cart?.CartItems.FirstOrDefault(i => i.ProductId == productId);
+        if (cart is null || item is null) return (false, "Ürün sepetinizde bulunamadı.");
+
+        cart.CartItems.Remove(item);
+        await _cartRepository.SaveChangesAsync();
+        return (true, "Ürün sepetten çıkarıldı.");
+    }
 }
