@@ -1,0 +1,121 @@
+@model ETicaret.WebUI.Models.CheckoutViewModel
+@{
+    ViewData["Title"] = "Ödeme";
+}
+
+<div class="container p-t-70 p-b-100">
+    <h3 class="ltext-103 cl5 p-b-30">Ödeme</h3>
+
+    <form asp-action="Checkout" method="post" autocomplete="off">
+        <div asp-validation-summary="ModelOnly" class="text-danger p-b-15"></div>
+
+        <div class="row">
+            <div class="col-lg-7 p-b-30">
+
+                <!-- Teslimat -->
+                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm m-b-30" style="border:1px solid #e6e6e6;">
+                    <h4 class="mtext-109 cl2 p-b-20">Teslimat Bilgileri</h4>
+
+                    <div class="p-b-15">
+                        <label class="stext-102 cl3" asp-for="FullName">Ad Soyad</label>
+                        <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="FullName" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="p-b-15">
+                        <label class="stext-102 cl3" asp-for="Phone">Telefon</label>
+                        <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="Phone" placeholder="05xx xxx xx xx" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 p-b-15">
+                            <label class="stext-102 cl3" asp-for="City">İl</label>
+                            <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="City" />
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+                        <div class="col-sm-6 p-b-15">
+                            <label class="stext-102 cl3" asp-for="District">İlçe</label>
+                            <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="District" />
+                            <span asp-validation-for="District" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="p-b-5">
+                        <label class="stext-102 cl3" asp-for="AddressLine">Adres</label>
+                        <textarea class="size-110 bor8 stext-102 cl2 p-lr-20 p-tb-10" asp-for="AddressLine"></textarea>
+                        <span asp-validation-for="AddressLine" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Ödeme -->
+                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm" style="border:1px solid #e6e6e6;">
+                    <h4 class="mtext-109 cl2 p-b-10">Ödeme Bilgileri</h4>
+                    <p class="stext-107 cl6 p-b-20">
+                        Bu bir demo uygulamadır. Kart bilgileriniz kaydedilmez ve ödeme alınmaz.
+                        Test için herhangi bir geçerli biçimde numara girebilirsiniz (örn. 4111 1111 1111 1111).
+                    </p>
+
+                    <div class="p-b-15">
+                        <label class="stext-102 cl3" asp-for="CardHolder">Kart Üzerindeki İsim</label>
+                        <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="CardHolder" />
+                        <span asp-validation-for="CardHolder" class="text-danger"></span>
+                    </div>
+
+                    <div class="p-b-15">
+                        <label class="stext-102 cl3" asp-for="CardNumber">Kart Numarası</label>
+                        <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="CardNumber"
+                               maxlength="19" placeholder="0000 0000 0000 0000" />
+                        <span asp-validation-for="CardNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 p-b-5">
+                            <label class="stext-102 cl3" asp-for="ExpiryDate">Son Kullanma (AA/YY)</label>
+                            <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="ExpiryDate"
+                                   maxlength="5" placeholder="08/28" />
+                            <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-sm-6 p-b-5">
+                            <label class="stext-102 cl3" asp-for="Cvv">CVV</label>
+                            <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="Cvv"
+                                   maxlength="4" placeholder="123" />
+                            <span asp-validation-for="Cvv" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sipariş özeti -->
+            <div class="col-lg-5 p-b-30">
+                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm" style="border:1px solid #e6e6e6;">
+                    <h4 class="mtext-109 cl2 p-b-20">Sipariş Özeti</h4>
+
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="flex-w flex-sb-m p-b-12 stext-102 cl3">
+                            <span>@item.ProductName × @item.Quantity</span>
+                            <span>@item.LineTotal.ToString("N2") ₺</span>
+                        </div>
+                    }
+
+                    <div class="flex-w flex-sb-m p-t-20 p-b-30" style="border-top:1px solid #e6e6e6;">
+                        <span class="mtext-101 cl2">Toplam</span>
+                        <span class="mtext-110 cl2">@Model.TotalAmount.ToString("N2") ₺</span>
+                    </div>
+
+                    <button type="submit" class="flex-c-m stext-101 cl0 bg3 bor14 hov-btn3 p-lr-15 trans-04"
+                            style="width:100%; height:46px;">
+                        Siparişi Tamamla
+                    </button>
+
+                    <p class="txt-center p-t-20">
+                        <a asp-controller="Cart" asp-action="Index" class="stext-107 cl6 hov-cl1 trans-04">
+                            Sepete dön
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

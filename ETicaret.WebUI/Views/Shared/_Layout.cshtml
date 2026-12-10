@@ -48,6 +48,7 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <span class="flex-c-m p-lr-25">Merhaba, @User.Identity.Name</span>
+                            <a asp-controller="Orders" asp-action="Index" class="flex-c-m trans-04 p-lr-25">Siparişlerim</a>
                             @if (User.IsInRole("Admin"))
                             {
                                 <a href="#" class="flex-c-m trans-04 p-lr-25">Admin Panel</a>
@@ -136,6 +137,7 @@
                     <div class="right-top-bar flex-w h-full">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
+                            <a asp-controller="Orders" asp-action="Index" class="flex-c-m p-lr-10 trans-04">Siparişlerim</a>
                             <form asp-controller="Account" asp-action="Logout" method="post" class="m-b-0">
                                 <button type="submit" class="flex-c-m p-lr-10 trans-04"
                                         style="background:none; border:none; color:inherit; font:inherit; cursor:pointer;">

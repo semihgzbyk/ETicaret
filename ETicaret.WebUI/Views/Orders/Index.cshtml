@@ -1,0 +1,55 @@
+@model ETicaret.WebUI.Models.OrdersIndexViewModel
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<div class="container p-t-70 p-b-100">
+    <h3 class="ltext-103 cl5 p-b-30">Siparişlerim</h3>
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-warning">@error</div>
+    }
+
+    @if (!Model.Orders.Any())
+    {
+        <div class="txt-center p-tb-50">
+            <p class="stext-102 cl6 p-b-20">Henüz siparişiniz yok.</p>
+            <a asp-controller="Products" asp-action="Index"
+               class="flex-c-m stext-101 cl0 size-103 bg1 bor1 hov-btn1 p-lr-15 trans-04 m-lr-auto">
+                Alışverişe Başla
+            </a>
+        </div>
+    }
+    else
+    {
+        <div style="border:1px solid #e6e6e6; overflow-x:auto;">
+            <table class="table m-b-0">
+                <thead>
+                    <tr class="stext-109 cl6">
+                        <th>Sipariş No</th>
+                        <th>Tarih</th>
+                        <th>Ürün</th>
+                        <th>Durum</th>
+                        <th>Tutar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.Orders)
+                    {
+                        <tr class="stext-102 cl3">
+                            <td>
+                                <a asp-action="Details" asp-route-orderNumber="@o.OrderNumber"
+                                   class="cl2 hov-cl1 trans-04">@o.OrderNumber</a>
+                            </td>
+                            <td>@o.OrderDate.ToTurkeyTime().ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@o.ItemCount adet</td>
+                            <td><span class="badge @o.Status.ToBadgeClass()">@o.Status.ToText()</span></td>
+                            <td>@o.TotalAmount.ToString("N2") ₺</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

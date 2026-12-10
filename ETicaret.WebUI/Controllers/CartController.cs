@@ -21,22 +21,7 @@ public class CartController : Controller
 
     private static string Money(decimal value) => value.ToString("N2") + " ₺";
 
-    // Entity -> ViewModel dönüşümü
-    private static CartViewModel BuildViewModel(Cart? cart) => new()
-    {
-        Items = cart?.CartItems
-            .Select(i => new CartItemViewModel
-            {
-                ProductId = i.ProductId,
-                ProductName = i.Product?.Name ?? string.Empty,
-                ImageUrl = i.Product?.ImageUrl,
-                UnitPrice = i.Product?.DiscountPrice ?? i.Product?.Price ?? 0,
-                Quantity = i.Quantity,
-                Stock = i.Product?.Stock ?? 0
-            })
-            .OrderBy(i => i.ProductName)
-            .ToList() ?? new()
-    };
+    private static CartViewModel BuildViewModel(Cart? cart) => CartViewModel.FromCart(cart);
 
     // ---------- Sepet sayfası ----------
     public async Task<IActionResult> Index()

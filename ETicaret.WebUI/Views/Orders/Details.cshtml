@@ -1,0 +1,49 @@
+@model ETicaret.WebUI.Models.DetailsOrderViewModel
+@{
+    ViewData["Title"] = "Sipariş " + Model.OrderNumber;
+}
+
+<div class="container p-t-70 p-b-100">
+    <a asp-action="Index" class="stext-109 cl8 hov-cl1 trans-04">
+        <i class="fa fa-angle-left m-r-9" aria-hidden="true"></i>Siparişlerim
+    </a>
+
+    <h3 class="ltext-103 cl5 p-t-15 p-b-10">Sipariş @Model.OrderNumber</h3>
+    <p class="stext-102 cl6 p-b-30">
+        @Model.OrderDate.ToTurkeyTime().ToString("dd.MM.yyyy HH:mm") ·
+        <span class="badge @Model.Status.ToBadgeClass()">@Model.StatusText</span>
+    </p>
+
+    <div class="row">
+        <div class="col-lg-7 p-b-30">
+            <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm" style="border:1px solid #e6e6e6;">
+                <h5 class="mtext-108 cl2 p-b-15">Ürünler</h5>
+
+                @foreach (var line in Model.Lines)
+                {
+                    <div class="flex-w flex-sb-m p-b-12 stext-102 cl3">
+                        <span>@line.ProductName × @line.Quantity</span>
+                        <span>@line.LineTotal.ToString("N2") ₺</span>
+                    </div>
+                }
+
+                <div class="flex-w flex-sb-m p-t-20" style="border-top:1px solid #e6e6e6;">
+                    <span class="mtext-101 cl2">Toplam</span>
+                    <span class="mtext-110 cl2">@Model.TotalAmount.ToString("N2") ₺</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 p-b-30">
+            <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm" style="border:1px solid #e6e6e6;">
+                <h5 class="mtext-108 cl2 p-b-15">Teslimat Adresi</h5>
+                <p class="stext-102 cl6">
+                    @Model.FullName<br />
+                    @Model.Phone<br />
+                    @Model.AddressLine<br />
+                    @Model.District / @Model.City
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
