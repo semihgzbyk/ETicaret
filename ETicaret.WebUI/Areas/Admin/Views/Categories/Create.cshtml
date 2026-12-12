@@ -1,0 +1,17 @@
+@model AdminCreateCategoryViewModel
+@{
+    ViewData["Title"] = "Yeni Kategori";
+}
+
+<div class="card stat-card">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <partial name="_Form" model="Model" />
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-link">İptal</a>
+        </form>
+    </div>
+</div>

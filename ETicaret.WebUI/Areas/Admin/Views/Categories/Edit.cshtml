@@ -1,0 +1,18 @@
+@model AdminUpdateCategoryViewModel
+@{
+    ViewData["Title"] = "Kategoriyi Düzenle";
+}
+
+<div class="card stat-card">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <partial name="_Form" model="Model" />
+
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a asp-action="Index" class="btn btn-link">İptal</a>
+        </form>
+    </div>
+</div>

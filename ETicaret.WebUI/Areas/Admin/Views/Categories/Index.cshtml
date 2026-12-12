@@ -1,0 +1,43 @@
+@model AdminCategoriesIndexViewModel
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> Yeni Kategori</a>
+</div>
+
+<div class="card stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th style="width:100px;">Resim</th>
+                    <th>Kategori</th>
+                    <th>Açıklama</th>
+                    <th>Ürün</th>
+                    <th style="width:150px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Categories.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted p-4">Henüz kategori yok.</td></tr>
+                }
+                @foreach (var c in Model.Categories)
+                {
+                    <tr>
+                        <td><img src="@c.ImageUrl" alt="" style="width:80px; height:auto;"></td>
+                        <td class="align-middle"><strong>@c.Name</strong></td>
+                        <td class="align-middle text-muted small">@c.Description</td>
+                        <td class="align-middle"><span class="badge badge-secondary">@c.ProductCount</span></td>
+                        <td class="align-middle text-right">
+                            <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+@model AdminDeleteCategoryViewModel
+@{
+    ViewData["Title"] = "Kategoriyi Sil";
+}
+
+<div class="card stat-card">
+    <div class="card-body text-center">
+        @if (Model.ProductCount > 0)
+        {
+            <h5><strong>@Model.Name</strong> kategorisi silinemez</h5>
+            <p class="text-muted">
+                Bu kategoride <strong>@Model.ProductCount</strong> ürün var.
+                Önce ürünleri başka bir kategoriye taşıyın veya silin.
+            </p>
+            <a asp-action="Index" class="btn btn-secondary">Geri dön</a>
+        }
+        else
+        {
+            <h5><strong>@Model.Name</strong> kategorisini silmek istediğinize emin misiniz?</h5>
+            <p class="text-muted">Bu işlem geri alınamaz.</p>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+            </form>
+        }
+    </div>
+</div>

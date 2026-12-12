@@ -1,0 +1,20 @@
+@model AdminCreateCategoryViewModel
+
+<div class="form-group">
+    <label asp-for="Name">Kategori adı</label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="Description">Açıklama</label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="ImageUrl">Resim adresi</label>
+    <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+    <small class="form-text text-muted">Boş bırakılırsa kategori adıyla otomatik bir görsel oluşturulur.</small>
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+</div>
