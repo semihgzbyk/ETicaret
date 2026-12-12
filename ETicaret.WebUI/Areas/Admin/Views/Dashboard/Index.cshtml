@@ -1,0 +1,70 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-4 col-xl-2 mb-4">
+        <div class="card stat-card h-100"><div class="card-body">
+            <div class="text-muted small">Ürün</div>
+            <div class="h3 m-0">@Model.ProductCount</div>
+        </div></div>
+    </div>
+    <div class="col-md-4 col-xl-2 mb-4">
+        <div class="card stat-card h-100"><div class="card-body">
+            <div class="text-muted small">Kategori</div>
+            <div class="h3 m-0">@Model.CategoryCount</div>
+        </div></div>
+    </div>
+    <div class="col-md-4 col-xl-2 mb-4">
+        <div class="card stat-card h-100"><div class="card-body">
+            <div class="text-muted small">Üye</div>
+            <div class="h3 m-0">@Model.UserCount</div>
+        </div></div>
+    </div>
+    <div class="col-md-4 col-xl-2 mb-4">
+        <div class="card stat-card h-100"><div class="card-body">
+            <div class="text-muted small">Sipariş</div>
+            <div class="h3 m-0">@Model.OrderCount</div>
+        </div></div>
+    </div>
+    <div class="col-md-4 col-xl-2 mb-4">
+        <div class="card stat-card h-100"><div class="card-body">
+            <div class="text-muted small">Bekleyen Sipariş</div>
+            <div class="h3 m-0 text-warning">@Model.PendingOrderCount</div>
+        </div></div>
+    </div>
+    <div class="col-md-4 col-xl-2 mb-4">
+        <div class="card stat-card h-100"><div class="card-body">
+            <div class="text-muted small">Toplam Ciro</div>
+            <div class="h5 m-0">@Model.TotalRevenue.ToString("N2") ₺</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="card stat-card">
+    <div class="card-header bg-white"><strong>Son Siparişler</strong></div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>Sipariş No</th><th>Müşteri</th><th>Tarih</th><th>Durum</th><th>Tutar</th></tr>
+            </thead>
+            <tbody>
+                @if (!Model.RecentOrders.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted p-4">Henüz sipariş yok.</td></tr>
+                }
+                @foreach (var o in Model.RecentOrders)
+                {
+                    <tr>
+                        <td>@o.OrderNumber</td>
+                        <td>@o.CustomerName</td>
+                        <td>@o.OrderDate.ToTurkeyTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td><span class="badge @o.Status.ToBadgeClass()">@o.Status.ToText()</span></td>
+                        <td>@o.TotalAmount.ToString("N2") ₺</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
