@@ -1,0 +1,74 @@
+@using ETicaret.Entity.Enums
+@model AdminOrdersIndexViewModel
+@{
+    ViewData["Title"] = "Siparişler";
+}
+
+<!-- Durum sekmeleri -->
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model.SelectedStatus == null ? "active" : "")"
+           asp-action="Index" asp-route-search="@Model.Search">
+            Tümü <span class="badge badge-light">@Model.TotalCount</span>
+        </a>
+    </li>
+    @foreach (var s in Enum.GetValues<OrderStatus>())
+    {
+        <li class="nav-item">
+            <a class="nav-link @(Model.SelectedStatus == s ? "active" : "")"
+               asp-action="Index" asp-route-status="@s" asp-route-search="@Model.Search">
+                @s.ToText() <span class="badge badge-light">@Model.StatusCounts.GetValueOrDefault(s)</span>
+            </a>
+        </li>
+    }
+</ul>
+
+<!-- Arama -->
+<form method="get" asp-action="Index" class="form-inline mb-3">
+    <input type="hidden" name="status" value="@Model.SelectedStatus" />
+    <input type="text" name="search" value="@Model.Search" class="form-control mr-2"
+           placeholder="Sipariş no veya müşteri adı...">
+    <button type="submit" class="btn btn-outline-secondary mr-2">Ara</button>
+    @if (!string.IsNullOrWhiteSpace(Model.Search))
+    {
+        <a asp-action="Index" asp-route-status="@Model.SelectedStatus" class="btn btn-link">Temizle</a>
+    }
+</form>
+
+<div class="card stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Sipariş No</th>
+                    <th>Müşteri</th>
+                    <th>Tarih</th>
+                    <th>Ürün</th>
+                    <th>Tutar</th>
+                    <th>Durum</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Orders.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted p-4">Sipariş bulunamadı.</td></tr>
+                }
+                @foreach (var o in Model.Orders)
+                {
+                    <tr>
+                        <td><strong>@o.OrderNumber</strong></td>
+                        <td>@o.CustomerName</td>
+                        <td>@o.OrderDate.ToTurkeyTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@o.ItemCount adet</td>
+                        <td>@o.TotalAmount.ToString("N2") ₺</td>
+                        <td><span class="badge @o.Status.ToBadgeClass()">@o.Status.ToText()</span></td>
+                        <td class="text-right">
+                            <a asp-action="Details" asp-route-id="@o.Id" class="btn btn-sm btn-outline-primary">Detay</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

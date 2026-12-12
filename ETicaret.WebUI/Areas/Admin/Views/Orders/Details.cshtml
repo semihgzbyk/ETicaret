@@ -1,0 +1,78 @@
+@model AdminDetailsOrderViewModel
+@{
+    ViewData["Title"] = "Sipariş " + Model.OrderNumber;
+}
+
+<p><a asp-action="Index"><i class="fa fa-angle-left"></i> Siparişler</a></p>
+
+<div class="row">
+    <!-- Ürünler -->
+    <div class="col-lg-7 mb-4">
+        <div class="card stat-card">
+            <div class="card-header bg-white"><strong>Ürünler</strong></div>
+            <div class="card-body">
+                @foreach (var line in Model.Lines)
+                {
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>@line.ProductName <span class="text-muted">× @line.Quantity</span></span>
+                        <span>@line.LineTotal.ToString("N2") ₺</span>
+                    </div>
+                }
+                <hr />
+                <div class="d-flex justify-content-between">
+                    <strong>Toplam</strong>
+                    <strong>@Model.TotalAmount.ToString("N2") ₺</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <!-- Durum -->
+        <div class="card stat-card mb-4">
+            <div class="card-header bg-white"><strong>Durum</strong></div>
+            <div class="card-body">
+                <p>
+                    Mevcut durum:
+                    <span class="badge @Model.Status.ToBadgeClass()">@Model.Status.ToText()</span>
+                </p>
+                <p class="text-muted small mb-3">
+                    Sipariş tarihi: @Model.OrderDate.ToTurkeyTime().ToString("dd.MM.yyyy HH:mm")
+                </p>
+
+                @if (Model.AllowedNextStatuses.Any())
+                {
+                    <form asp-action="UpdateStatus" method="post"
+                          onsubmit="return this.status.value !== 'Cancelled' || confirm('Siparişi iptal etmek istediğinize emin misiniz? Ürün stokları geri eklenecek.');">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="form-group">
+                            <label for="status">Yeni durum</label>
+                            <select name="status" id="status" class="form-control">
+                                @foreach (var s in Model.AllowedNextStatuses)
+                                {
+                                    <option value="@s">@s.ToText()</option>
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Durumu Güncelle</button>
+                    </form>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Bu sipariş son durumda, değiştirilemez.</p>
+                }
+            </div>
+        </div>
+
+        <!-- Adres -->
+        <div class="card stat-card">
+            <div class="card-header bg-white"><strong>Teslimat</strong></div>
+            <div class="card-body">
+                @Model.FullName<br />
+                @Model.Phone<br />
+                @Model.AddressLine<br />
+                @Model.District / @Model.City
+            </div>
+        </div>
+    </div>
+</div>
