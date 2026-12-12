@@ -1,0 +1,86 @@
+@model AdminProductsIndexViewModel
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form method="get" asp-action="Index" class="form-inline">
+        <input type="text" name="search" value="@Model.Search" class="form-control mr-2" placeholder="Ürün ara...">
+        <button type="submit" class="btn btn-outline-secondary mr-2">Ara</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <a asp-action="Index" class="btn btn-link">Temizle</a>
+        }
+    </form>
+
+    <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> Yeni Ürün</a>
+</div>
+
+<div class="card stat-card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0" style="vertical-align:middle;">
+            <thead>
+                <tr>
+                    <th style="width:80px;">Resim</th>
+                    <th>Ürün</th>
+                    <th>Kategori</th>
+                    <th>Marka</th>
+                    <th>Fiyat</th>
+                    <th>Stok</th>
+                    <th style="width:150px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Products.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted p-4">Ürün bulunamadı.</td></tr>
+                }
+                @foreach (var p in Model.Products)
+                {
+                    <tr>
+                        <td><img src="@p.ImageUrl" alt="" style="width:60px; height:auto;"></td>
+                        <td class="align-middle">
+                            @p.Name
+                            @if (p.IsFeatured)
+                            {
+                                <span class="badge badge-info ml-1">Öne çıkan</span>
+                            }
+                        </td>
+                        <td class="align-middle">@p.CategoryName</td>
+                        <td class="align-middle">@p.BrandName</td>
+                        <td class="align-middle">
+                            @if (p.DiscountPrice.HasValue)
+                            {
+                                <del class="text-muted small">@p.Price.ToString("N2") ₺</del><br />
+                                <strong>@p.DiscountPrice.Value.ToString("N2") ₺</strong>
+                            }
+                            else
+                            {
+                                @:@p.Price.ToString("N2") ₺
+                            }
+                        </td>
+                        <td class="align-middle">
+                            @if (p.Stock == 0)
+                            {
+                                <span class="badge badge-danger">Tükendi</span>
+                            }
+                            else if (p.Stock < 5)
+                            {
+                                <span class="badge badge-warning">@p.Stock</span>
+                            }
+                            else
+                            {
+                                @p.Stock
+                            }
+                        </td>
+                        <td class="align-middle text-right">
+                            <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="text-muted small mt-2">Toplam @Model.Products.Count ürün</p>

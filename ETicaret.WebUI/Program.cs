@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 using ETicaret.DataAccess.Repositories;
 using ETicaret.Business.Services;
 using ETicaret.DataAccess.Seed;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,8 +44,17 @@ builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IAdminProductService, AdminProductService>();
 
 var app = builder.Build();
+
+var trCulture = new CultureInfo("tr-TR");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(trCulture),
+    SupportedCultures = new List<CultureInfo> { trCulture },
+    SupportedUICultures = new List<CultureInfo> { trCulture }
+});
 
 using (var scope = app.Services.CreateScope())
 {
