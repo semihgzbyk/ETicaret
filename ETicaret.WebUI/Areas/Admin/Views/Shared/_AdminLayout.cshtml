@@ -4,6 +4,7 @@
 }
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,20 +13,83 @@
     <link rel="stylesheet" href="~/vendor/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="~/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
     <style>
-        body { background: #f4f6f9; }
-        .admin-sidebar { width: 240px; min-height: 100vh; background: #233351; flex-shrink: 0; }
-        .admin-sidebar .brand { color: #fff; font-size: 20px; font-weight: 600; padding: 20px; display: block; }
-        .admin-sidebar .nav-link { color: #c5cde0; padding: 12px 20px; }
-        .admin-sidebar .nav-link i { width: 22px; }
-        .admin-sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.08); }
-        .admin-sidebar .nav-link.active { color: #fff; background: rgba(255,255,255,.15); }
-        .admin-sidebar .logout-btn { background: none; border: none; color: #c5cde0; padding: 12px 20px; width: 100%; text-align: left; cursor: pointer; }
-        .admin-sidebar .logout-btn:hover { color: #fff; }
-        .admin-topbar { background: #fff; border-bottom: 1px solid #e3e6ea; }
-        .admin-main { flex: 1; min-width: 0; }
-        .stat-card { border: none; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        body {
+            background: #f4f6f9;
+        }
+
+        .admin-sidebar {
+            width: 240px;
+            min-height: 100vh;
+            background: #233351;
+            flex-shrink: 0;
+        }
+
+        .admin-sidebar .brand {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 20px;
+            display: block;
+        }
+
+        .admin-sidebar .nav-link {
+            color: #c5cde0;
+            padding: 12px 20px;
+        }
+
+        .admin-sidebar .nav-link i {
+            width: 22px;
+        }
+
+        .admin-sidebar .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .admin-sidebar .nav-link.active {
+            color: #fff;
+            background: rgba(255, 255, 255, .15);
+        }
+
+        .admin-sidebar .logout-btn {
+            background: none;
+            border: none;
+            color: #c5cde0;
+            padding: 12px 20px;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .admin-sidebar .logout-btn:hover {
+            color: #fff;
+        }
+
+        .admin-topbar {
+            background: #fff;
+            border-bottom: 1px solid #e3e6ea;
+        }
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        *:has(> .admin-main)> :first-child {
+            position: sticky;
+            top: 0;
+            align-self: flex-start;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .stat-card {
+            border: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+        }
     </style>
 </head>
+
 <body>
     @Html.AntiForgeryToken()
 
@@ -38,17 +102,20 @@
 
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard"
+                       asp-action="Index">
                         <i class="fa fa-tachometer"></i> Dashboard
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link @Active("Products")" asp-area="Admin" asp-controller="Products" asp-action="Index">
+                    <a class="nav-link @Active("Products")" asp-area="Admin" asp-controller="Products"
+                       asp-action="Index">
                         <i class="fa fa-cube"></i> Ürünler
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link @Active("Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index">
+                    <a class="nav-link @Active("Categories")" asp-area="Admin" asp-controller="Categories"
+                       asp-action="Index">
                         <i class="fa fa-tags"></i> Kategoriler
                     </a>
                 </li>
@@ -67,39 +134,41 @@
                 </li>
                 <li class="nav-item">
                     <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                        <button type="submit" class="logout-btn"><i class="fa fa-sign-out" style="width:22px"></i> Çıkış</button>
-                    </form>
-                </li>
-            </ul>
-        </nav>
+                        <button type="submit" class="logout-btn"><i class="fa fa-sign-out" style="width:22px"></i>
+                            Çıkış</button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
 
-        <!-- İçerik -->
-        <div class="admin-main">
-            <div class="admin-topbar px-4 py-3 d-flex justify-content-between align-items-center">
-                <h5 class="m-0">@ViewData["Title"]</h5>
-                <span class="text-muted">Merhaba, @User.Identity?.Name</span>
+            <!-- İçerik -->
+            <div class="admin-main">
+                <div class="admin-topbar px-4 py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="m-0">@ViewData["Title"]</h5>
+                    <span class="text-muted">Merhaba, @User.Identity?.Name</span>
+                </div>
+
+                <main class="p-4">
+                    @if (TempData["Success"] is string success)
+                    {
+                        <div class="alert alert-success">@success</div>
+                    }
+                    @if (TempData["Error"] is string error)
+                    {
+                        <div class="alert alert-danger">@error</div>
+                    }
+
+                    @RenderBody()
+                </main>
             </div>
-
-            <main class="p-4">
-                @if (TempData["Success"] is string success)
-                {
-                    <div class="alert alert-success">@success</div>
-                }
-                @if (TempData["Error"] is string error)
-                {
-                    <div class="alert alert-danger">@error</div>
-                }
-
-                @RenderBody()
-            </main>
         </div>
-    </div>
 
-    <script src="~/vendor/jquery/jquery-3.2.1.min.js"></script>
-    <script src="~/vendor/bootstrap/js/popper.js"></script>
-    <script src="~/vendor/bootstrap/js/bootstrap.min.js"></script>
-    <script src="~/vendor/sweetalert/sweetalert.min.js"></script>
+        <script src="~/vendor/jquery/jquery-3.2.1.min.js"></script>
+        <script src="~/vendor/bootstrap/js/popper.js"></script>
+        <script src="~/vendor/bootstrap/js/bootstrap.min.js"></script>
+        <script src="~/vendor/sweetalert/sweetalert.min.js"></script>
 
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+
 </html>

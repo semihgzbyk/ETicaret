@@ -6,7 +6,6 @@
 }
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <title>@ViewData["Title"] - ETicaret</title>
     <meta charset="UTF-8">
@@ -28,6 +27,34 @@
     <link rel="stylesheet" type="text/css" href="~/vendor/perfect-scrollbar/perfect-scrollbar.css">
     <link rel="stylesheet" type="text/css" href="~/css/util.css">
     <link rel="stylesheet" type="text/css" href="~/css/main.css">
+
+    <style>
+        /* Ürün resimleri: sabit kutu, resim kırpılmadan tamamı görünür */
+        .block2-pic img,
+        .wrap-pic-w img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #fff;
+            display: block;
+        }
+
+        /* Sepetteki küçük ürün resimleri */
+        .how-itemcart1 img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #fff;
+        }
+
+        /* Arama penceresi: daha küçük ve derli toplu */
+        .container-search-header { max-width: 640px; }
+        .wrap-search-header input { font-size: 18px; }
+        .wrap-search-header button { font-size: 22px; }
+        .btn-hide-modal-search img { width: 24px; height: 24px; }
+    </style>
 </head>
 
 <body class="animsition">

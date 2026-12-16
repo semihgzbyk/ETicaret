@@ -13,7 +13,9 @@
             <div class="col-lg-7 p-b-30">
 
                 <!-- Teslimat -->
-                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm m-b-30" style="border:1px solid #e6e6e6;">
+                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm m-b-30"
+                     style="border:1px solid #e6e6e6;">
+
                     <h4 class="mtext-109 cl2 p-b-20">Teslimat Bilgileri</h4>
 
                     <div class="p-b-15">
@@ -24,7 +26,13 @@
 
                     <div class="p-b-15">
                         <label class="stext-102 cl3" asp-for="Phone">Telefon</label>
-                        <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="Phone" placeholder="05xx xxx xx xx" />
+                        <input class="size-111 bor8 stext-102 cl2 p-lr-20"
+                               asp-for="Phone"
+                               id="Phone"
+                               type="tel"
+                               maxlength="14"
+                               inputmode="numeric"
+                               placeholder="0555 555 55 55" />
                         <span asp-validation-for="Phone" class="text-danger"></span>
                     </div>
 
@@ -34,6 +42,7 @@
                             <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="City" />
                             <span asp-validation-for="City" class="text-danger"></span>
                         </div>
+
                         <div class="col-sm-6 p-b-15">
                             <label class="stext-102 cl3" asp-for="District">İlçe</label>
                             <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="District" />
@@ -43,52 +52,78 @@
 
                     <div class="p-b-5">
                         <label class="stext-102 cl3" asp-for="AddressLine">Adres</label>
-                        <textarea class="size-110 bor8 stext-102 cl2 p-lr-20 p-tb-10" asp-for="AddressLine"></textarea>
+                        <textarea class="size-110 bor8 stext-102 cl2 p-lr-20 p-tb-10"
+                                  asp-for="AddressLine"></textarea>
                         <span asp-validation-for="AddressLine" class="text-danger"></span>
                     </div>
                 </div>
 
                 <!-- Ödeme -->
-                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm" style="border:1px solid #e6e6e6;">
+                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm"
+                     style="border:1px solid #e6e6e6;">
+
                     <h4 class="mtext-109 cl2 p-b-10">Ödeme Bilgileri</h4>
+
                     <p class="stext-107 cl6 p-b-20">
                         Bu bir demo uygulamadır. Kart bilgileriniz kaydedilmez ve ödeme alınmaz.
-                        Test için herhangi bir geçerli biçimde numara girebilirsiniz (örn. 4111 1111 1111 1111).
+                        Test için herhangi bir geçerli biçimde numara girebilirsiniz
+                        (örn. 4111 1111 1111 1111).
                     </p>
 
                     <div class="p-b-15">
-                        <label class="stext-102 cl3" asp-for="CardHolder">Kart Üzerindeki İsim</label>
-                        <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="CardHolder" />
+                        <label class="stext-102 cl3" asp-for="CardHolder">
+                            Kart Üzerindeki İsim
+                        </label>
+                        <input class="size-111 bor8 stext-102 cl2 p-lr-20"
+                               asp-for="CardHolder" />
                         <span asp-validation-for="CardHolder" class="text-danger"></span>
                     </div>
 
                     <div class="p-b-15">
-                        <label class="stext-102 cl3" asp-for="CardNumber">Kart Numarası</label>
-                        <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="CardNumber"
-                               maxlength="19" placeholder="0000 0000 0000 0000" />
+                        <label class="stext-102 cl3" asp-for="CardNumber">
+                            Kart Numarası
+                        </label>
+                        <input class="size-111 bor8 stext-102 cl2 p-lr-20"
+                               asp-for="CardNumber"
+                               id="CardNumber"
+                               maxlength="19"
+                               inputmode="numeric"
+                               placeholder="0000 0000 0000 0000" />
                         <span asp-validation-for="CardNumber" class="text-danger"></span>
                     </div>
 
                     <div class="row">
                         <div class="col-sm-6 p-b-5">
-                            <label class="stext-102 cl3" asp-for="ExpiryDate">Son Kullanma (AA/YY)</label>
-                            <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="ExpiryDate"
-                                   maxlength="5" placeholder="08/28" />
+                            <label class="stext-102 cl3" asp-for="ExpiryDate">
+                                Son Kullanma (AA/YY)
+                            </label>
+                            <input class="size-111 bor8 stext-102 cl2 p-lr-20"
+                                   asp-for="ExpiryDate"
+                                   id="ExpiryDate"
+                                   maxlength="5"
+                                   inputmode="numeric"
+                                   placeholder="08/28" />
                             <span asp-validation-for="ExpiryDate" class="text-danger"></span>
                         </div>
+
                         <div class="col-sm-6 p-b-5">
                             <label class="stext-102 cl3" asp-for="Cvv">CVV</label>
-                            <input class="size-111 bor8 stext-102 cl2 p-lr-20" asp-for="Cvv"
-                                   maxlength="4" placeholder="123" />
+                            <input class="size-111 bor8 stext-102 cl2 p-lr-20"
+                                   asp-for="Cvv"
+                                   maxlength="4"
+                                   inputmode="numeric"
+                                   placeholder="123" />
                             <span asp-validation-for="Cvv" class="text-danger"></span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Sipariş özeti -->
+            <!-- Sipariş Özeti -->
             <div class="col-lg-5 p-b-30">
-                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm" style="border:1px solid #e6e6e6;">
+                <div class="p-lr-40 p-t-30 p-b-30 p-lr-15-sm"
+                     style="border:1px solid #e6e6e6;">
+
                     <h4 class="mtext-109 cl2 p-b-20">Sipariş Özeti</h4>
 
                     @foreach (var item in Model.Items)
@@ -99,18 +134,25 @@
                         </div>
                     }
 
-                    <div class="flex-w flex-sb-m p-t-20 p-b-30" style="border-top:1px solid #e6e6e6;">
+                    <div class="flex-w flex-sb-m p-t-20 p-b-30"
+                         style="border-top:1px solid #e6e6e6;">
+
                         <span class="mtext-101 cl2">Toplam</span>
-                        <span class="mtext-110 cl2">@Model.TotalAmount.ToString("N2") ₺</span>
+                        <span class="mtext-110 cl2">
+                            @Model.TotalAmount.ToString("N2") ₺
+                        </span>
                     </div>
 
-                    <button type="submit" class="flex-c-m stext-101 cl0 bg3 bor14 hov-btn3 p-lr-15 trans-04"
+                    <button type="submit"
+                            class="flex-c-m stext-101 cl0 bg3 bor14 hov-btn3 p-lr-15 trans-04"
                             style="width:100%; height:46px;">
                         Siparişi Tamamla
                     </button>
 
                     <p class="txt-center p-t-20">
-                        <a asp-controller="Cart" asp-action="Index" class="stext-107 cl6 hov-cl1 trans-04">
+                        <a asp-controller="Cart"
+                           asp-action="Index"
+                           class="stext-107 cl6 hov-cl1 trans-04">
                             Sepete dön
                         </a>
                     </p>
@@ -119,3 +161,67 @@
         </div>
     </form>
 </div>
+
+@section Scripts {
+    <script>
+        // Kart numarası formatlama
+        document.getElementById('CardNumber').addEventListener('input', function () {
+            let value = this.value.replace(/\D/g, '').substring(0, 16);
+            this.value = value.replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        // Son kullanma tarihi formatlama
+        document.getElementById('ExpiryDate').addEventListener('input', function () {
+            let value = this.value.replace(/\D/g, '').substring(0, 4);
+
+            if (value.length > 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2);
+            }
+
+            this.value = value;
+        });
+
+        // Telefon formatlama
+        const phoneInput = document.getElementById('Phone');
+
+        function formatPhone(value) {
+            value = value.replace(/\D/g, '');
+
+            // +90 veya 90 ile başlayan numaralar
+            if (value.startsWith('90')) {
+                value = value.substring(2);
+            }
+
+            // Baştaki sıfırı kaldır
+            if (value.startsWith('0')) {
+                value = value.substring(1);
+            }
+
+            // 10 haneli numara
+            value = value.substring(0, 10);
+
+            let result = '';
+
+            if (value.length > 0)
+                result = '0' + value.substring(0, 3);
+
+            if (value.length > 3)
+                result += ' ' + value.substring(3, 6);
+
+            if (value.length > 6)
+                result += ' ' + value.substring(6, 8);
+
+            if (value.length > 8)
+                result += ' ' + value.substring(8, 10);
+
+            return result;
+        }
+
+        phoneInput.addEventListener('input', function () {
+            this.value = formatPhone(this.value);
+        });
+
+        // Sayfa tekrar açıldığında mevcut telefon numarasını da formatla
+        phoneInput.value = formatPhone(phoneInput.value);
+    </script>
+}
